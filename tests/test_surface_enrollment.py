@@ -108,6 +108,21 @@ SURFACES: tuple[Surface, ...] = (
         ("reuse", "repository-contract"),
     ),
     Surface("citation", ("CITATION.cff", ".zenodo.json"), ("repository-contract",)),
+    Surface("header-images", ("docs/assets/*.png",), ("reuse", "large-files")),
+    Surface(
+        "header-image-metadata",
+        ("docs/assets/repo_header.xmp",),
+        ("reuse",),
+    ),
+    Surface(
+        "brand-marks",
+        (
+            "docs/assets/fortis_studio_logo.jpg",
+            "docs/assets/brand/*.svg",
+            "docs/assets/brand/*.png",
+        ),
+        ("reuse", "large-files"),
+    ),
 )
 
 # Python outside the typed cohort, each with its reason; none exists today.

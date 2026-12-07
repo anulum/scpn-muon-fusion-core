@@ -10,6 +10,8 @@ SCPN Muon Fusion Core — README
 
 # SCPN Muon Fusion Core
 
+![A muon track sits beside a qualitative molecular probability cloud.](docs/assets/repo_header.png)
+
 [![CI](https://github.com/anulum/scpn-muon-fusion-core/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/anulum/scpn-muon-fusion-core/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/anulum/scpn-muon-fusion-core/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/anulum/scpn-muon-fusion-core/actions/workflows/codeql.yml)
 [![Pre-commit](https://github.com/anulum/scpn-muon-fusion-core/actions/workflows/pre-commit.yml/badge.svg?branch=main)](https://github.com/anulum/scpn-muon-fusion-core/actions/workflows/pre-commit.yml)
@@ -18,6 +20,7 @@ SCPN Muon Fusion Core — README
 [![License: AGPL-3.0-or-later](https://img.shields.io/badge/License-AGPL--3.0--or--later-blue.svg)](LICENSE)
 [![Commercial license available](https://img.shields.io/badge/Commercial_license-available-success.svg)](mailto:protoscience@anulum.li?subject=SCPN%20Muon%20Fusion%20Core%20Commercial%20License)
 [![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/anulum)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-anulum-ffdd00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/anulum)
 
 Governed device-family repository for muon-catalysed fusion research
 within the SCPN Reactor Systems Research Group. This repository is the
@@ -139,8 +142,24 @@ REUSE 3.x (`REUSE.toml`).
 
 ## Citation
 
-Citation metadata is provided in [`CITATION.cff`](CITATION.cff). No release,
-version, or DOI exists yet; cite the repository state you inspected.
+Citation metadata is provided in [`CITATION.cff`](CITATION.cff). Version 0.1.0
+is the first release; its archive DOI is added here once Zenodo has issued it.
+
+<p align="center">
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/protoscience_logo.png" height="44" alt="PROTOSCIENCE">
+  </a>
+  <br><br>
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/anulum_logo.png" height="70" alt="ANULUM">
+  </a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/fortis_studio_logo.jpg" height="70" alt="Fortis Studio">
+  </a>
+  <br>
+  <em>Developed by <a href="https://www.anulum.li">ANULUM</a> / Fortis Studio under PROTOSCIENCE</em>
+</p>
 
 ## Text and data mining reservation
 
