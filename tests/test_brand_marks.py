@@ -28,7 +28,7 @@ BRAND = REPO / "docs" / "assets" / "brand"
 
 MARKS: dict[str, str] = {
     "docs/assets/repo_header.png": (
-        "a3482e714017c58136e14d1f3882499ebf609447c5f6e084c7be876e14d9d57e"
+        "b13a00553e764dce71b2d7976d792203809d6ca13026311cda2ae958f492eecb"
     ),
     "docs/assets/protoscience_logo.png": (
         "2d6a47a48250952212f9502d1f74801f3911547650b0091826b9ae24b97b5550"
