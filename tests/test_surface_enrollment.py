@@ -108,6 +108,11 @@ SURFACES: tuple[Surface, ...] = (
         ("reuse", "repository-contract"),
     ),
     Surface("citation", ("CITATION.cff", ".zenodo.json"), ("repository-contract",)),
+    Surface(
+        "security-insights",
+        ("SECURITY-INSIGHTS.yml",),
+        ("security-insights-contract", "check-yaml", "yamllint", "reuse"),
+    ),
     Surface("header-images", ("docs/assets/*.png",), ("reuse", "large-files")),
     Surface(
         "header-image-metadata",
