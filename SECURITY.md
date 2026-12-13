@@ -13,7 +13,7 @@ SCPN Muon Fusion Core — SECURITY
 ## Supported states
 
 | State | Supported |
-|---|---|
+| --- | --- |
 | `main` at its current tip | yes |
 | 0.1.0, the latest release | yes |
 
@@ -26,7 +26,7 @@ network service, no daemon, no solver, no controller, and no hardware path.
 ## Reporting a vulnerability
 
 Report privately, either through GitHub private vulnerability reporting
-(enabled on this repository) or to **protoscience@anulum.li**. Do not open
+(enabled on this repository) or to **<protoscience@anulum.li>**. Do not open
 public reports.
 Include the affected file, a reproduction, and the impact you see. You will
 receive an acknowledgement, and coordinated disclosure will be agreed before

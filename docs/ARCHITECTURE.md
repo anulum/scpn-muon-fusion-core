@@ -56,7 +56,7 @@ drift-checked.
 
 ## Position in the SCPN ecosystem
 
-```
+```text
 SCPN-FUSION-CORE ──(versioned seams, none active)──► SCPN-MUON-FUSION-CORE
                                                             │
                           reactor registry 1.1.0 ◄──── manifest pin
@@ -80,7 +80,7 @@ acknowledges it, and this manifest pins the prepared release and digest.
 ## Repository layout
 
 | Path | Role |
-|---|---|
+| --- | --- |
 | `reactor-domain.json` | portable source of project identity and contracts |
 | `studio/portfolio-descriptor.json` | derived Studio descriptor, `not_federated` |
 | `capability-inventory.json` | generated, truthfully empty inventory |

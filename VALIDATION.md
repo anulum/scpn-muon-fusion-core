@@ -18,7 +18,7 @@ its architecture-only state.
 ## Local gates
 
 | Gate | Command | Scope |
-|---|---|---|
+| --- | --- | --- |
 | Lint | `ruff check .` | all Python under `tools/` and `tests/` |
 | Format | `ruff format --check .` | same scope |
 | Typing | `mypy --strict tools tests conftest.py` | zero errors, strict mode |
@@ -51,7 +51,7 @@ declared and owned exactly once in the versioned inventory
 verifies locally and in hosted CI.
 
 | Workflow | Purpose |
-|---|---|
+| --- | --- |
 | `ci.yml` | coordinator and stable required gate |
 | `reusable-static-policy.yml` | lint, format, typing, domain policy, workflow guard |
 | `reusable-tests.yml` | tests with complete statement and branch coverage |
