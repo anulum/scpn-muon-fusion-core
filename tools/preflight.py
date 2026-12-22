@@ -30,9 +30,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Final
 
-MAP_RELATIVE_TO_MONOREPO: Final = Path(
-    "agentic-shared/configs/scpn_reactor_family_repository_map.json"
-)
+MAP_PATTERN: Final = "*/configs/scpn_reactor_family_repository_map.json"
 MARKDOWN_LINK: Final = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 EXTERNAL_TARGET: Final = re.compile(r"^(https?:|mailto:|#)")
 SKIPPED_DIRECTORIES: Final = frozenset({".git", ".venv", "__pycache__"})
@@ -230,8 +228,7 @@ def monorepo_map_path(root: Path, *, search_limit: Path | None = None) -> Path |
     """
     limit = None if search_limit is None else search_limit.resolve()
     for parent in root.resolve().parents:
-        candidate = parent / MAP_RELATIVE_TO_MONOREPO
-        if candidate.is_file():
+        for candidate in sorted(parent.glob(MAP_PATTERN)):
             return candidate
         if parent == limit:
             break
@@ -269,6 +266,11 @@ def build_gate_plan(
             "mypy",
             [str(bin_dir / "mypy"), "--strict", "tools", "tests", "conftest.py"],
         ),
+        ("basedpyright", [str(bin_dir / "basedpyright")]),
+        (
+            "pydoclint",
+            [str(bin_dir / "pydoclint"), "tools", "tests", "conftest.py"],
+        ),
         (
             "tests",
             [
@@ -289,6 +291,23 @@ def build_gate_plan(
         ("actionlint", ["actionlint"]),
         ("workflows", [python, "tools/audit_workflows.py"]),
         ("docs", None),
+        ("site", [str(bin_dir / "mkdocs"), "build", "--strict", "--clean"]),
+        (
+            "links",
+            [
+                "lychee",
+                "--offline",
+                "--include-fragments",
+                "--no-progress",
+                "--root-dir",
+                str(root / "build" / "site"),
+                "build/site",
+            ],
+        ),
+        (
+            "changelog",
+            [str(bin_dir / "towncrier"), "build", "--draft", "--version", "check"],
+        ),
     ]
 
 

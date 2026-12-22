@@ -123,10 +123,12 @@ Every gate currently active in this repository is listed in
 [`VALIDATION.md`](VALIDATION.md). The local sequence is:
 
 ```bash
-make lint        # ruff check + ruff format --check
-make typecheck   # mypy --strict tools tests conftest.py
+make lint        # ruff check, ruff format --check, pydoclint
+make typecheck   # mypy --strict and basedpyright
 make test        # pytest with 100 % statement and branch coverage on tools/
 make validate    # domain manifest, descriptor, inventory, and workflow checks
+make links       # strict documentation site and its internal links
+make changelog   # change fragments render
 make preflight   # the full fail-closed gate sequence
 ```
 

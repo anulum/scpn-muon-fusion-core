@@ -28,7 +28,9 @@ REPO = Path(__file__).resolve().parents[1]
 WORKFLOWS = REPO / ".github" / "workflows"
 CI_WORKFLOWS = ("reusable-static-policy.yml", "reusable-tests.yml")
 LOCAL_TARGETS = ("lint", "typecheck", "test", "validate")
-GATE_TOOLS = frozenset({"ruff", "mypy", "pytest", "python"})
+GATE_TOOLS = frozenset(
+    {"ruff", "mypy", "basedpyright", "pydoclint", "pytest", "python"}
+)
 
 
 def ci_gate_commands(workflow_texts: list[str]) -> set[str]:
@@ -152,6 +154,8 @@ def test_reference_cohort_covers_every_source_root() -> None:
     assert "mypy --strict tools tests conftest.py" in reference
     assert "pytest -q --cov=tools --cov-branch --cov-fail-under=100" in reference
     assert "python tools/audit_workflows.py" in reference
+    assert "pydoclint tools tests conftest.py" in reference
+    assert "basedpyright" in reference
 
 
 def test_make_targets_run_every_hosted_gate() -> None:
@@ -274,3 +278,11 @@ def test_unintended_hook_stage_is_detected(
     text = (REPO / ".pre-commit-config.yaml").read_text(encoding="utf-8")
     assert before in text
     assert expected in hook_stage_findings(text.replace(before, after, 1))
+
+
+def test_conflict_markers_are_refused_outside_a_merge() -> None:
+    """The conflict hook is told to check always; its default skips every file."""
+    text = (REPO / ".pre-commit-config.yaml").read_text(encoding="utf-8")
+    hooks = [hook for repo in yaml.safe_load(text)["repos"] for hook in repo["hooks"]]
+    (conflict,) = [hook for hook in hooks if hook["id"] == "check-merge-conflict"]
+    assert conflict["args"] == ["--assume-in-merge"]

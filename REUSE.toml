@@ -8,17 +8,11 @@
 
 version = 1
 
-# JSON cannot carry comments and the PEP 561 marker must stay empty, so
-# machine-readable artefacts are annotated here instead of in-file.
+# llms.txt starts with its title, so it is annotated here. A JSON file has its
+# record beside it.
 [[annotations]]
 path = [
-    "reactor-domain.json",
-    "studio/portfolio-descriptor.json",
-    "studio/portfolio-descriptor.schema.json",
-    "capability-inventory.json",
-    ".zenodo.json",
-    ".github/workflow-inventory.json",
-    ".github/FUNDING.yml",
+    "docs/llms.txt",
 ]
 precedence = "aggregate"
 SPDX-FileCopyrightText = [

@@ -21,8 +21,10 @@ its architecture-only state.
 | --- | --- | --- |
 | Lint | `ruff check .` | all Python under `tools/` and `tests/` |
 | Format | `ruff format --check .` | same scope |
+| Docstrings | `pydoclint tools tests conftest.py` | every documented parameter agrees with its signature |
 | Typing | `mypy --strict tools tests conftest.py` | zero errors, strict mode |
-| Tests + coverage | `pytest -q --cov=tools --cov-branch --cov-fail-under=100` | 100 % statement and branch coverage of `tools/` |
+| Second type checker | `basedpyright` | zero errors on the same files |
+| Tests + coverage | `pytest -q --cov=tools --cov-branch --cov-fail-under=100` | 100 % statement and branch coverage of `tools/`, in random order, with warnings as errors |
 | Domain manifest | `python3 tools/validate_reactor_domain.py reactor-domain.json` | schema, registry version/digest (the prepared release `1.1.0` against the family map's pending block), exact configuration set including the namespaced extension identifier, empty capability/claim inventories, safety boundary |
 | Studio descriptor | `python3 tools/derive_studio_descriptor.py --check` | committed descriptor byte-identical to a fresh derivation |
 | Capability inventory | `python3 tools/generate_capability_inventory.py --check` | committed inventory byte-identical to a fresh generation |
@@ -30,10 +32,16 @@ its architecture-only state.
 | Workflow lint | `actionlint` | all files under `.github/workflows/` |
 | Workflow modularity | `python3 tools/audit_workflows.py` | distributed workflow inventory: single ownership per job, coordinator/gate contract, action pinning, size ceilings |
 | Documentation | `python3 tools/preflight.py --only docs` | UTF-8 readability and relative-link integrity of every Markdown file |
+| Documentation site | `mkdocs build --strict --clean` | every page of `docs/` builds without a warning |
+| Site links | `lychee --offline --include-fragments` | every internal link and anchor of the built site |
+| Change fragments | `towncrier build --draft --version check` | every fragment in `changelog.d/` renders |
 | Orchestrated | `python3 tools/preflight.py` | fail-closed run of all gates above |
 
+`make accessibility` checks every built page against WCAG 2.2 AA with axe. It
+needs Node.js and Chrome and is not part of the preflight; `docs.yml` runs it.
+
 The pre-commit chain additionally runs REUSE compliance, a typographical
-checker (`_typos.toml`), the commit-trailer guard (seat and authorship
+checker (`_typos.toml`), the prose style (`.vale.ini`), the commit-trailer guard (seat and authorship
 lines, no legacy co-author trailer, no outward superlatives), and the
 upstream YAML, TOML, large-file and private-key guards.
 
@@ -58,19 +66,7 @@ verifies locally and in hosted CI.
 | `pre-commit.yml` | exact pre-commit parity |
 | `codeql.yml` | Python code scanning |
 | `security-audit.yml` | secrets, dependency, licence, and workflow policy |
-| `docs.yml` | strict documentation and link validation, no deployment |
+| `docs.yml` | documentation site, links, accessibility and change fragments, no deployment |
 | `sbom.yml` | reproducible dependency inventory, no release |
 | `scorecard.yml` | read-only supply-chain analysis |
-
-## Shared ecosystem gate
-
-From the monorepo root:
-
-```bash
-python3 agentic-shared/scripts/repository_tier0_scaffold_audit.py \
-  03_CODE/SCPN-REACTOR-SYSTEMS/repositories/SCPN-MUON-FUSION-CORE --json
-```
-
-proves the Tier-0 local-scaffold machine profile (required and forbidden
-paths, Git/remote boundary, workflow pins and permissions, badge non-claims,
-JSON integrity, defensive ignore rules).
+| `dependency-review.yml` | dependency changes of pull requests |
