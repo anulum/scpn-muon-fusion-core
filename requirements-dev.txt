@@ -83,9 +83,9 @@ backrefs==8.3.3 \
     --hash=sha256:bf5bf8f813456d7bf8890334559a7d926885bb67dfdb06279042fb3ed5b6f808 \
     --hash=sha256:ccc0f0bc65435a6124f0e933837596a1a511e6b227dfc014da129d14ea6c1daa
     # via mkdocs-material
-basedpyright==1.40.2 \
-    --hash=sha256:3a53aeb93a86675ded0e12bc27bd8476c1742356de07ad8cab67bff18110c690 \
-    --hash=sha256:d4db36d095230379acc66c7e5fba7e4b50ca902f6e803d696782dd031cb8d7d7
+basedpyright==1.40.3 \
+    --hash=sha256:ead5357f9b30f372479ef0f281d2cd386275a109d14f3ed1bfafff37dd5ed718 \
+    --hash=sha256:f8edcf70d7b0b22c2d15a0adf93fc5638b321b56fce9edb4514132c20cccc07b
     # via -r requirements-dev.in
 boolean-py==5.0 \
     --hash=sha256:60cbc4bad079753721d32649545505362c754e121570ada4658b852a3a318d95 \
@@ -906,9 +906,9 @@ python-debian==1.1.1 \
     --hash=sha256:f98ae013e8e5310e49041cc3860a7105df73af73d4ff1d8afb474770d328a6ad \
     --hash=sha256:fe4fc3dc798dbf1f0ef5865e2b1b4f7cc0352b6a511b25ab7594906c64a73629
     # via reuse
-python-discovery==1.9.15 \
-    --hash=sha256:00d778df9a6305af0e7dbbe86a5c383f9e6e7480e847b4d7fa0b7675f4c4a63f \
-    --hash=sha256:8d15f34d9132be6d6c9aa3293f46a793341172c5f12aeefd591daa3adcc61d12
+python-discovery==1.9.16 \
+    --hash=sha256:9223903b3c5170eeeef83a545acdcb3ded286c1e6907a114b1d6d7d60b48156a \
+    --hash=sha256:e47994a5ee081f7e59bd697f239a786720db74728989c6c5c42ffa17d145712f
     # via virtualenv
 python-magic==0.4.27 \
     --hash=sha256:c1ba14b08e4a5f5c31a302b7721239695b2f0f058d125bd5ce1ee36b9d9d3c3b \
@@ -1037,9 +1037,9 @@ towncrier==26.9.0 \
     --hash=sha256:ace9031631c718cc0709107b8755e6e31350eb8acdc877af43df3177addb9a55 \
     --hash=sha256:ae4d223e6aadaff98d29b7f09e58d9c9ccf4cd3b455a2d2e0486d432cd8bf660
     # via -r requirements-dev.in
-types-pyyaml==6.0.12.20261206 \
-    --hash=sha256:1acf26554738b7149f32e6ee4337cbee0ac2223d385f8369fdfb0c2c6b70a44e \
-    --hash=sha256:ff9edf01ca2e513a10bfee745e6be045dc4e835491ecb4b2c55b583bfc6675a6
+types-pyyaml==6.0.12.20261223 \
+    --hash=sha256:44e1b677c9ef8ef5aec744fcba218e7dc44e3d950ada971fdcbe447f617b46be \
+    --hash=sha256:f5aaa733554cdeaa0095d8a4681ac931c11b5966a0f97341f99c94e4a6f4e640
     # via -r requirements-dev.in
 typing-extensions==4.16.0 \
     --hash=sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8 \
