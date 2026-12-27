@@ -104,6 +104,9 @@ acknowledges it, and this manifest pins the prepared release and digest.
   (the prepared group extension release); the validator cross-checks it
   against the family map's pending block until the release lands, and
   against the map's source registry afterwards.
+  `spo_registry.source_path` is the path of the registry in its repository,
+  <https://github.com/anulum/scpn-phase-orchestrator>; the digest is the one
+  of the canonical registry record, not of the file.
 
 ## What would change this architecture
 

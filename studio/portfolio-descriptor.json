@@ -45,7 +45,7 @@
     "manifest_path": "reactor-domain.json",
     "manifest_schema": "scpn.reactor-domain.v1",
     "manifest_schema_version": "1.0.0",
-    "manifest_sha256": "15033775f80cbc130cc2c69c53b7ca93565b62c8fe533bec8773c076965f6a4f",
+    "manifest_sha256": "947dd6822681ed67edcc04c5af290581f722728fc6026321f5030281b362f1a2",
     "repository": "SCPN-MUON-FUSION-CORE"
   },
   "spo_registry": {

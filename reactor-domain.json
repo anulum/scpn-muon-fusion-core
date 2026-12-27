@@ -88,7 +88,7 @@
   "schema_version": "1.0.0",
   "spo_registry": {
     "digest_sha256": "6741f25892d81b24aa621ee4f56b5e785e8323eca6ccf9d9009ce2c8e53f4912",
-    "source_path": "03_CODE/SCPN-PHASE-ORCHESTRATOR/src/scpn_phase_orchestrator/reactor_semantics/registry.py",
+    "source_path": "src/scpn_phase_orchestrator/reactor_semantics/registry.py",
     "version": "1.1.0"
   },
   "spo_semantic_profile": {

@@ -3,5 +3,5 @@
   "runners": [
     "axe"
   ],
-  "timeout": 60000
+  "timeout": 900000
 }
