@@ -74,8 +74,8 @@ The reactor registry configuration this repository owns is a namespaced
 extension (`scpn.reactor_systems:muon_catalysed_fusion`, family
 `extension`) prepared by the research group for registry release `1.1.0`
 under the family standard's route for reserved projects; the family map
-carries that release as pending until the orchestrator lands and
-acknowledges it, and this manifest pins the prepared release and digest.
+carries that release as its pending extension. The orchestrator holds the
+release since its version 1.4.0, and this manifest pins it with its digest.
 
 ## Repository layout
 
@@ -89,6 +89,7 @@ acknowledges it, and this manifest pins the prepared release and digest.
 | `docs/adr/0001-repository-boundary.md` | boundary decision record |
 | `papers/` | authoritative manuscript collection (empty until a manuscript exists) |
 | `tools/` | validators, derivation tools, workflow guard, preflight orchestrator |
+| `tools/data/spo-registry-release.json` | canonical record of the registry release that this repository uses |
 | `tests/` | statement- and branch-complete tests for `tools/` |
 | `.github/workflows/` | read-only CI definitions (no publication) |
 
@@ -101,17 +102,18 @@ acknowledges it, and this manifest pins the prepared release and digest.
 - The CONTROL adapter contract is specification-only at `0.1.0-spec`.
 - SPO binding is fixed to reactor registry `1.1.0`, digest
   `6741f25892d81b24aa621ee4f56b5e785e8323eca6ccf9d9009ce2c8e53f4912`
-  (the prepared group extension release); the validator cross-checks it
-  against the family map's pending block until the release lands, and
-  against the map's source registry afterwards.
+  (the group extension release, in the pending block of the family map).
   `spo_registry.source_path` is the path of the registry in its repository,
   <https://github.com/anulum/scpn-phase-orchestrator>; the digest is the one
-  of the canonical registry record, not of the file.
+  of the canonical registry record, not of the file. The record is
+  `tools/data/spo-registry-release.json`. The validator keeps the project, its
+  configurations and the release as reviewed constants and refuses every other
+  selection, with and without the portfolio map (`VALIDATION.md`).
 
 ## What would change this architecture
 
-Landing of registry `1.1.0` by the orchestrator (a re-pin only if its
-digest differs from the prepared one), acceptance of a FUSION solver seam
+Another registry release, or a move of release `1.1.0` out of the pending
+block of the family map, acceptance of a FUSION solver seam
 through the family migration gate, ratification of an SPO
 `ControlIntent`-class contract, or Studio federation after a real
 capability passes producer and consumer gates — each recorded as a

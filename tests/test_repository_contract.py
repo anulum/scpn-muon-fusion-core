@@ -76,6 +76,7 @@ REQUIRED_PATHS = (
     "studio/portfolio-descriptor.schema.json",
     "tools/audit_workflows.py",
     "tools/check_commit_trailers.py",
+    "tools/data/spo-registry-release.json",
     "tools/derive_studio_descriptor.py",
     "tools/generate_capability_inventory.py",
     "tools/manifest_io.py",

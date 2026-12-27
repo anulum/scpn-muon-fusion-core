@@ -374,9 +374,12 @@ def test_map_cross_check_accepts_an_exactly_agreeing_map(tmp_path: Path) -> None
                 "configuration_assignments": dict.fromkeys(
                     manifest["configurations"], project
                 ),
-                "source_registry": {
+                "source_registry": {"version": "1.0.0", "digest_sha256": "0" * 64},
+                "pending_registry_extension": {
                     "version": registry["version"],
                     "digest_sha256": registry["digest_sha256"],
+                    "extension_identifiers": manifest["configurations"],
+                    "consumers_pinning_this_release": [project],
                 },
             }
         ),
@@ -493,9 +496,12 @@ def _rf_kl_map(manifest: dict[str, Any]) -> dict[str, Any]:
             "SCPN-REACTOR-KERNELS": KERNEL_BOUNDARY,
         },
         "configuration_assignments": dict.fromkeys(manifest["configurations"], project),
-        "source_registry": {
+        "source_registry": {"version": "1.0.0", "digest_sha256": "0" * 64},
+        "pending_registry_extension": {
             "version": registry["version"],
             "digest_sha256": registry["digest_sha256"],
+            "extension_identifiers": manifest["configurations"],
+            "consumers_pinning_this_release": [project],
         },
     }
 
@@ -601,21 +607,17 @@ def test_rf_kl_non_list_exclusions_fail_closed(tmp_path: Path) -> None:
     assert any("shared-kernel exclusion" in finding for finding in findings)
 
 
-def test_rf_kl_pending_registry_selection_is_portable(tmp_path: Path) -> None:
-    """Every family validator accepts an exactly matching pending registry pin."""
-    manifest = load_json_object(MANIFEST)
-    machine_map = _rf_kl_map(manifest)
-    machine_map["source_registry"] = {
-        "version": "0.0.0",
-        "digest_sha256": "0" * 64,
-    }
-    machine_map["pending_registry_extension"] = {
-        "version": manifest["spo_registry"]["version"],
-        "digest_sha256": manifest["spo_registry"]["digest_sha256"],
-    }
+def test_rf_kl_pending_registry_release_names_its_consumers(tmp_path: Path) -> None:
+    """The pending block gives its release only to the projects that it names."""
+    machine_map = _rf_kl_map(load_json_object(MANIFEST))
     path = tmp_path / "pending-map.json"
     path.write_text(json.dumps(machine_map), encoding="utf-8")
     assert validate_manifest(MANIFEST, path) == []
+    del machine_map["pending_registry_extension"]["consumers_pinning_this_release"]
+    path.write_text(json.dumps(machine_map), encoding="utf-8")
+    findings = validate_manifest(MANIFEST, path)
+    fragment = "must come from pending_registry_extension, not from source_registry"
+    assert any(fragment in finding for finding in findings), findings
 
 
 def test_rf_kl_map_topology_defects_fail_closed(tmp_path: Path) -> None:
@@ -723,6 +725,8 @@ def test_map_cross_check_accepts_the_pending_registry_extension(
                 "pending_registry_extension": {
                     "version": manifest["spo_registry"]["version"],
                     "digest_sha256": manifest["spo_registry"]["digest_sha256"],
+                    "extension_identifiers": manifest["configurations"],
+                    "consumers_pinning_this_release": [manifest["project"]],
                 },
             }
         ),

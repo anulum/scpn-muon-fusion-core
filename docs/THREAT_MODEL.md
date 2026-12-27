@@ -21,7 +21,7 @@ to this family and is listed first.
 | Asset | Why it matters |
 | --- | --- |
 | The family's non-claim of no energy gain | the muon-catalysed field is bounded by the muon's production cost against its catalysed yield; every surface must keep that arithmetic visible, and no descriptor may be read as promising a path around it |
-| `reactor-domain.json` | source of project identity; downstream projects bind to it, including the pin of the prepared registry release `1.1.0` |
+| `reactor-domain.json` | source of project identity; downstream projects bind to it, including the pin of registry release `1.1.0` |
 | `studio/portfolio-descriptor.json` | what the portfolio layer would ingest; must never overstate maturity |
 | `capability-inventory.json` | public truthfulness of "zero implemented capabilities" |
 | `docs/CONTROL_ADAPTER_SPECIFICATION.md` | safety-relevant contract text (no-direct-actuation semantics; tritium, cryogenic and radiation envelope) |
@@ -53,7 +53,7 @@ to this family and is listed first.
 | Presenting the family as an energy-gain path | the manifest's non-claims carry the explicit statement with the published numbers; README, ADR 0001 and every future model docstring repeat it; the validator enforces empty claims at `architecture_only` and evidence pointers afterwards |
 | Editing the descriptor or inventory to imply implemented capability | both files are generated; `--check` drift gates in pre-commit, preflight, and CI fail on any manual edit |
 | Adding a capability or claim without evidence | validator fails on non-empty `capabilities`/`claims` at `architecture_only` |
-| Re-pinning the SPO registry silently, or pinning a release the map does not carry | validator fails on version/digest mismatch against the family map's source registry or, for a pending release, against the map's pending block; the pending block's digest is the one computed from the prepared patch |
+| Re-pinning the SPO registry silently | the validator keeps the project, its configurations and the registry release as reviewed constants; it refuses every other release, a published one included, in every checkout, and a release record with other bytes; a portfolio map, when present, has to agree with the same constants |
 | Treating review-only semantics or a Studio request as an actuator command | `spo_semantic_profile.actionable` is `false`; adapter specification defines no actuation verb; machine-protection statement is a required manifest field the validator enforces |
 | Workflow tampering towards write authority | scaffold contains no write-authority workflow; permissions are empty at top level; action references must be 40-hex commit objects (the workflow guard enforces this) |
 | Dependency substitution | exact version pins with sha256 digests for every locked distribution; dependabot updates land only through the full gate sequence |
@@ -71,11 +71,12 @@ gate fails or cannot run — a missing tool is a failed gate, not a pass.
 
 - The ecosystem cross-check against the portfolio map runs only where the
   canonical map file is present (the local canonical checkout); a standalone
-  checkout validates manifest-internal truth only. Accepted: the map is not
-  distributed with the repository by design.
-- Until the orchestrator lands registry `1.1.0`, the pin is to a prepared
-  release; if the landed digest differs, the manifest is re-pinned in one
-  governed commit and the interval is visible in the family map.
+  checkout compares the manifest with the constants of the validator and with
+  the release record. Accepted: the map is not distributed with the repository
+  by design.
+- A change that rewrites the constants of the validator, the release record and
+  the manifest together passes in a standalone checkout. The control is the
+  review of that change.
 - Licence-text files and generated JSON carry no in-file provenance header
   (format constraints); REUSE.toml annotations close this gap.
 - No cryptographic signing of the manifest exists yet; digest pinning covers

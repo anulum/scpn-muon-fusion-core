@@ -30,8 +30,7 @@ designated owner of device-level truth for the namespaced extension
 configuration `scpn.reactor_systems:muon_catalysed_fusion` of the SCPN
 Phase Orchestrator reactor registry (release `1.1.0`, prepared by the
 group as a namespaced extension of the 32 built-in configurations and
-carried in the family map as a pending release until the orchestrator
-lands it).
+held by the orchestrator since its version 1.4.0).
 
 **Evidence maturity: `architecture_only`.** No reactor capability is
 implemented: the repository holds the device boundary, its ecosystem
