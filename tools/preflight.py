@@ -8,21 +8,21 @@
 
 """Run every local gate of this repository and fail closed on any defect.
 
-The gate plan mirrors ``VALIDATION.md``: lint, formatting, strict typing,
-tests with complete statement and branch coverage, the reactor-domain
-validator (with the portfolio map cross-check when the canonical map is
-present), descriptor and inventory drift checks, REUSE licensing lint,
-workflow lint, the workflow modularity guard, and documentation
-link validation. A gate whose tool is
-missing fails — a missing gate is never a pass. ``--only NAME`` runs a
-single gate, which the ``make docs`` target uses for the documentation
-check.
+The gate plan mirrors ``VALIDATION.md``: lint, formatting, security rules,
+strict typing, tests with complete statement and branch coverage, the
+reactor-domain validator (with the portfolio map cross-check when the
+canonical map is present), descriptor and inventory drift checks, REUSE
+licensing lint, workflow lint, the workflow modularity guard, and
+documentation link validation. A gate whose tool is missing fails — a
+missing gate is never a pass. ``--only NAME`` runs a single gate, which the
+``make docs`` target uses for the documentation check.
 """
 
 from __future__ import annotations
 
 import argparse
 import re
+import shutil
 import subprocess
 import sys
 from collections.abc import Iterable
@@ -109,10 +109,13 @@ def git_markdown_files(root: Path) -> list[Path] | None:
         ignored trees are not; ``None`` when ``root`` is not a git work
         tree or git cannot run.
     """
+    git = shutil.which("git")
+    if git is None:
+        return None
     try:
         completed = subprocess.run(
             [
-                "git",
+                git,
                 "ls-files",
                 "-z",
                 "--cached",
@@ -262,6 +265,17 @@ def build_gate_plan(
     return [
         ("ruff-check", [str(bin_dir / "ruff"), "check", "."]),
         ("ruff-format", [str(bin_dir / "ruff"), "format", "--check", "."]),
+        (
+            "bandit",
+            [
+                str(bin_dir / "bandit"),
+                "-q",
+                "-c",
+                "pyproject.toml",
+                "-r",
+                "tools",
+            ],
+        ),
         (
             "mypy",
             [str(bin_dir / "mypy"), "--strict", "tools", "tests", "conftest.py"],

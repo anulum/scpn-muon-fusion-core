@@ -9,7 +9,7 @@
 VENV := .venv/bin
 PYTHON := $(VENV)/python
 
-.PHONY: venv lock lint typecheck test validate docs site links accessibility changelog preflight
+.PHONY: venv lock lint dead-code typecheck test validate docs site links accessibility changelog preflight
 
 # Hash-locked install sets. `make lock` compiles the dependency groups of
 # pyproject.toml for the CI interpreter; CI installs the requirements-*.txt with
@@ -32,6 +32,11 @@ lint:
 	$(VENV)/ruff check .
 	$(VENV)/ruff format --check .
 	$(VENV)/pydoclint tools tests conftest.py
+	$(VENV)/bandit -q -c pyproject.toml -r tools
+
+# A report for a review, not a gate; status 3 means that it lists findings.
+dead-code:
+	$(VENV)/vulture || test "$$?" -eq 3
 
 typecheck:
 	$(VENV)/mypy --strict tools tests conftest.py

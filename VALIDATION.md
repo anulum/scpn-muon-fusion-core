@@ -22,6 +22,7 @@ its architecture-only state.
 | Lint | `ruff check .` | all Python under `tools/` and `tests/` |
 | Format | `ruff format --check .` | same scope |
 | Docstrings | `pydoclint tools tests conftest.py` | every documented parameter agrees with its signature |
+| Security rules | `bandit -q -c pyproject.toml -r tools` | every rule except the two that report each use of `subprocess` with a fixed argument vector |
 | Typing | `mypy --strict tools tests conftest.py` | zero errors, strict mode |
 | Second type checker | `basedpyright` | zero errors on the same files |
 | Tests + coverage | `pytest -q --cov=tools --cov-branch --cov-fail-under=100` | 100 % statement and branch coverage of `tools/`, in random order, with warnings as errors |
@@ -44,6 +45,13 @@ The pre-commit chain additionally runs REUSE compliance, a typographical
 checker (`_typos.toml`), the prose style (`.vale.ini`), the commit-trailer guard (seat and authorship
 lines, no legacy co-author trailer, no outward superlatives), and the
 upstream YAML, TOML, large-file and private-key guards.
+
+### Dead-code review
+
+`make dead-code` and the static-analysis workflow print the report of vulture
+over `tools/`. It is read by a person: a finding is wired, or kept with its
+reason, and nothing is removed automatically. The review of 2026-12-27 found
+an empty report.
 
 ## Workflow gates
 

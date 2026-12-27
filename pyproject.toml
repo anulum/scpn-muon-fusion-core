@@ -12,6 +12,7 @@
 # dependency and no runtime lock.
 [dependency-groups]
 dev = [
+    "bandit==1.9.4",
     "basedpyright==1.40.3",
     "coverage==7.18.0",
     "mkdocs-material==9.8.3",
@@ -28,6 +29,7 @@ dev = [
     "towncrier==26.9.0",
     "types-PyYAML==6.0.12.20261226",
     "uv==0.14.0",
+    "vulture==2.16",
 ]
 # The tools of the security audit and the dependency inventory.
 audit = [
@@ -153,8 +155,8 @@ max-statements = 52
 # with "-" is refused before git sees it (scope of S603)
 "tools/check_commit_trailers.py" = ["S603"]
 # preflight executes fixed argument vectors of repository gates without a
-# shell and without untrusted input (scope of S603/S607)
-"tools/preflight.py" = ["S603", "S607"]
+# shell and without untrusted input (scope of S603)
+"tools/preflight.py" = ["S603"]
 
 [tool.ruff.lint.pydocstyle]
 convention = "numpy"
@@ -182,6 +184,18 @@ include = ["tools", "tests", "conftest.py"]
 extraPaths = ["tools"]
 pythonVersion = "3.15"
 typeCheckingMode = "standard"
+
+# Bandit runs beside the S rules of ruff. The two rules below report every use
+# of the subprocess module, also with a fixed argument vector and no shell,
+# which is the only form this repository uses; the rules on shells, partial
+# paths and untrusted input stay active.
+[tool.bandit]
+skips = ["B404", "B603"]
+
+# A report for a review: VALIDATION.md records the decision on every finding.
+[tool.vulture]
+paths = ["tools"]
+min_confidence = 60
 
 # Docstrings agree with their signatures. The types stay in the annotations
 # alone, and "Raises" also names exceptions that a called function raises.

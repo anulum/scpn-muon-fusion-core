@@ -29,7 +29,7 @@ WORKFLOWS = REPO / ".github" / "workflows"
 CI_WORKFLOWS = ("reusable-static-policy.yml", "reusable-tests.yml")
 LOCAL_TARGETS = ("lint", "typecheck", "test", "validate")
 GATE_TOOLS = frozenset(
-    {"ruff", "mypy", "basedpyright", "pydoclint", "pytest", "python"}
+    {"ruff", "bandit", "mypy", "basedpyright", "pydoclint", "pytest", "python"}
 )
 
 
@@ -156,6 +156,7 @@ def test_reference_cohort_covers_every_source_root() -> None:
     assert "python tools/audit_workflows.py" in reference
     assert "pydoclint tools tests conftest.py" in reference
     assert "basedpyright" in reference
+    assert "bandit -q -c pyproject.toml -r tools" in reference
 
 
 def test_make_targets_run_every_hosted_gate() -> None:
