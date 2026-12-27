@@ -14,7 +14,7 @@
 dev = [
     "bandit==1.9.4",
     "basedpyright==1.40.3",
-    "coverage==7.18.0",
+    "coverage==7.18.1",
     "mkdocs-material==9.8.3",
     "mkdocs==1.6.1",
     "mypy==2.5.0",
