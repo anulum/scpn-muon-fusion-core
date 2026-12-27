@@ -6,6 +6,36 @@
 # Contact: www.anulum.li | protoscience@anulum.li
 # SCPN Muon Fusion Core — validation tooling configuration
 
+# The tools of the gates, pinned exactly (PEP 735). `make lock` compiles each
+# group into its hash-locked requirements-*.txt; CI installs only those. This
+# repository holds tools and records and no package, so it has no runtime
+# dependency and no runtime lock.
+[dependency-groups]
+dev = [
+    "basedpyright==1.40.3",
+    "coverage==7.18.0",
+    "mkdocs-material==9.8.3",
+    "mkdocs==1.6.1",
+    "mypy==2.5.0",
+    "pre-commit==4.7.0",
+    "pydoclint==0.12.1",
+    "pytest-cov==7.1.0",
+    "pytest-randomly==5.1.0",
+    "pytest==9.2.0",
+    "PyYAML==6.0.5",
+    "reuse==6.3.0",
+    "ruff==0.17.8",
+    "towncrier==26.9.0",
+    "types-PyYAML==6.0.12.20261226",
+    "uv==0.14.0",
+]
+# The tools of the security audit and the dependency inventory.
+audit = [
+    "cyclonedx-bom==9.0.2",
+    "pip-audit==2.10.1",
+    "reuse==6.3.0",
+]
+
 [tool.ruff]
 target-version = "py315"
 line-length = 88

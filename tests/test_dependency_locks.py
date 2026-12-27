@@ -11,24 +11,18 @@
 from __future__ import annotations
 
 import re
+import tomllib
 from pathlib import Path
 
 import pytest
 
 REPO = Path(__file__).resolve().parents[1]
 LOCKS = sorted(REPO.glob("requirements-*.txt"))
-INPUTS = sorted(REPO.glob("requirements-*.in"))
+PYPROJECT = tomllib.loads((REPO / "pyproject.toml").read_text(encoding="utf-8"))
+GROUPS: dict[str, list[str]] = PYPROJECT["dependency-groups"]
 WORKFLOWS = sorted((REPO / ".github" / "workflows").glob("*.yml"))
-KERNEL_PIN = re.compile(
-    r"scpn-reactor-kernels(?:\[[a-z,]+\])? @ "
-    r"git\+https://github\.com/anulum/scpn-reactor-kernels\.git@([0-9a-f]{40})"
-)
-KERNEL_ARCHIVE = re.compile(r"scpn-reactor-kernels/archive/([0-9a-f]{40})\.tar\.gz")
 PIN = re.compile(r"^([A-Za-z0-9][A-Za-z0-9._-]*)==(\S+)$")
-ACCEPTED_INSTALL = re.compile(
-    r"pip install (?:--require-hashes -r \S+(?: -r \S+)*"
-    r"|--no-deps -e \.|--no-deps dist/\*\.whl)$"
-)
+ACCEPTED_INSTALL = re.compile(r"pip install --require-hashes -r \S+(?: -r \S+)*$")
 
 
 def _normalise(name: str) -> str:
@@ -71,10 +65,31 @@ def _entries(lock: Path) -> list[str]:
     return entries
 
 
-def test_locks_exist() -> None:
-    """The development and audit sets are locked."""
+def _pins(lock: Path) -> dict[str, str]:
+    """Return the exact pins of one lock.
+
+    Parameters
+    ----------
+    lock
+        Hash-locked requirement file.
+
+    Returns
+    -------
+    dict[str, str]
+        Version of each distribution under its normalised name.
+    """
+    return {
+        _normalise(match.group(1)): match.group(2)
+        for entry in _entries(lock)
+        if (match := PIN.match(entry.split(" \\", 1)[0]))
+    }
+
+
+def test_every_dependency_group_has_its_lock() -> None:
+    """Each group of pyproject.toml is compiled into the lock of its name."""
     names = {lock.name for lock in LOCKS}
-    assert {"requirements-dev.txt", "requirements-audit.txt"} <= names
+    assert set(GROUPS) == {"dev", "audit"}
+    assert {f"requirements-{group}.txt" for group in GROUPS} == names
 
 
 @pytest.mark.parametrize("lock", LOCKS, ids=lambda path: path.name)
@@ -95,36 +110,19 @@ def test_every_lock_is_regenerated_by_make(lock: Path) -> None:
     assert f"> {lock.name}" in makefile, lock.name
 
 
-@pytest.mark.parametrize("source", INPUTS, ids=lambda path: path.name)
-def test_top_level_pins_are_locked_unchanged(source: Path) -> None:
-    """Each exact pin of a lock input is locked at the same version."""
-    lock = source.with_suffix(".txt")
-    locked = {
-        _normalise(match.group(1)): match.group(2)
-        for entry in _entries(lock)
-        if (match := PIN.match(entry.split(" \\", 1)[0]))
-    }
-    for line in source.read_text(encoding="utf-8").splitlines():
-        if match := PIN.match(line.strip()):
-            assert locked.get(_normalise(match.group(1))) == match.group(2), line
-
-
-def test_kernel_archive_matches_the_declared_commit() -> None:
-    """The kernel archive lock names the commit pinned in pyproject.toml."""
-    pyproject = (REPO / "pyproject.toml").read_text(encoding="utf-8")
-    declared = set(KERNEL_PIN.findall(pyproject))
-    kernel_files = [REPO / "requirements-kernels.in", REPO / "requirements-kernels.txt"]
-    if not declared:
-        assert not any(path.exists() for path in kernel_files)
-        return
-    assert len(declared) == 1, declared
-    for path in kernel_files:
-        assert set(KERNEL_ARCHIVE.findall(path.read_text(encoding="utf-8"))) == declared
+@pytest.mark.parametrize("group", GROUPS)
+def test_group_pins_are_exact_and_locked_unchanged(group: str) -> None:
+    """Each tool of a group is pinned exactly and locked at the same version."""
+    locked = _pins(REPO / f"requirements-{group}.txt")
+    for requirement in GROUPS[group]:
+        match = PIN.match(requirement)
+        assert match, requirement
+        assert locked.get(_normalise(match.group(1))) == match.group(2), requirement
 
 
 @pytest.mark.parametrize("workflow", WORKFLOWS, ids=lambda path: path.name)
 def test_workflows_install_only_from_locks(workflow: Path) -> None:
-    """Every CI install is hash-locked, the package itself, or a built wheel."""
+    """Every CI install takes its distributions from a hash-locked file."""
     for line in workflow.read_text(encoding="utf-8").splitlines():
         command = line.strip().removeprefix("run: ")
         if "pip install" in command:

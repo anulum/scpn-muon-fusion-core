@@ -111,8 +111,8 @@ SURFACES: tuple[Surface, ...] = (
     ),
     Surface(
         "dependency-locks",
-        ("requirements-*.in", "requirements-*.txt"),
-        ("dependency-locks", "pip-audit"),
+        ("requirements-*.txt",),
+        ("dependency-locks", "pip-audit", "osv-scanner"),
     ),
     Surface(
         "build-config",
