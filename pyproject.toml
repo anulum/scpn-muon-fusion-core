@@ -27,7 +27,7 @@ dev = [
     "reuse==6.3.0",
     "ruff==0.17.8",
     "towncrier==26.9.0",
-    "types-PyYAML==6.0.12.20261226",
+    "types-PyYAML==6.0.12.20261230",
     "uv==0.14.0",
     "vulture==2.16",
 ]
